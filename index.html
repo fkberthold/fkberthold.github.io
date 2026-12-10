@@ -1,216 +1,278 @@
-  <!DOCTYPE html>
-  <html xmlns="http://www.w3.org/1999/xhtml">
-  <head>
-  <meta charset="UTF-8">
-  <meta name="author" content="Frank Berthold" />
-  <meta name="generator" content="lazyblorg" />
-  <meta name="orgmode-id" content="lazyblorg-templates" />
-  <link rel="stylesheet" title="Rational Nonsense Standard CSS Style"
-        href="//fkberthold.github.io/fkberthold.css" type="text/css" media="screen"  />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frank Berthold</title>
+<meta name="description" content="Senior Software Engineer in Test. Twenty years building test systems other engineers depend on. Projects: testFramer, Loom, TLA+ puzzles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one column. Projects are ruled rows. testFramer's numbers sit in a tabular band. */
+:root {
+  --ground: #f7f4ee;
+  --raised: #fffdf9;
+  --ink: #23262d;
+  --ink-soft: #5c6068;
+  --ink-faint: #8a8d94;
+  --rule: #ddd7cc;
+  --accent: #96652a;
+  --accent-soft: #b8873f;
+  color-scheme: light;
 
-  <link rel="alternate" type="application/atom+xml"
-        title="Rational Nonsense (links only)" href="//fkberthold.github.io/feeds/lazyblorg-all.atom_1.0.links-only.xml" />
-  <link rel="alternate" type="application/atom+xml"
-        title="Rational Nonsense (article teasers)" href="//fkberthold.github.io/feeds/lazyblorg-all.atom_1.0.links-and-teaser.xml" />
-  <link rel="alternate" type="application/atom+xml"
-        title="Rational Nonsense (full content)" href="//fkberthold.github.io/feeds/lazyblorg-all.atom_1.0.links-and-content.xml" />
+  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #15171b;
+    --raised: #1c1f24;
+    --ink: #e8e4dc;
+    --ink-soft: #a7a9af;
+    --ink-faint: #797c83;
+    --rule: #2e3238;
+    --accent: #d9a45c;
+    --accent-soft: #c08f4b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #15171b;
+  --raised: #1c1f24;
+  --ink: #e8e4dc;
+  --ink-soft: #a7a9af;
+  --ink-faint: #797c83;
+  --rule: #2e3238;
+  --accent: #d9a45c;
+  --accent-soft: #c08f4b;
+  color-scheme: dark;
+}
 
-  <!-- WARNING: This page is written in HTML5 and might not be displayed correctly in old browsers. -->
+*, *::before, *::after { box-sizing: border-box; }
 
-  <title>Rational Nonsense - Homepage of Frank Berthold</title>
-  </head>
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
 
-  <body class="persistent-body">
+.wrap {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.25rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
 
-  <header class="persistent-header">
+a {
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 2px;
+}
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 
-      <nav class="entrypage-article-header-nav">
-        <span class="breadcrumbs">
-          <img src="//fkberthold.github.io/images/tea_party.jpg" alt="Rational Nonsense logo" width="350" style="vertical-align:middle;"><span style="padding-top:1em;">
-        </span>
-      </nav>
+/* masthead */
+header h1 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.3rem, 7vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.45rem;
+  text-wrap: balance;
+}
+.role {
+  font-size: 1.03rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.role .sep { color: var(--ink-faint); padding: 0 0.45rem; }
 
+/* intro prose */
+.intro { display: flex; flex-direction: column; gap: 1.1rem; max-width: 36rem; }
+.intro p { margin: 0; }
+.intro .lede { font-size: 1.18rem; line-height: 1.5; }
+.intro .quiet { color: var(--ink-soft); }
+
+/* section heads */
+h2 {
+  font-family: var(--body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 1.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* project rows */
+.projects { display: flex; flex-direction: column; gap: 2.6rem; }
+.project { display: flex; flex-direction: column; gap: 0.7rem; }
+.project h3 {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.project h3 .tag {
+  font-family: var(--body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  vertical-align: 0.35em;
+  padding-left: 0.6rem;
+}
+.project p { margin: 0; max-width: 36rem; }
+.project .took { color: var(--ink-soft); }
+
+/* stat band */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  background: var(--raised);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  margin: 0.35rem 0 0.1rem;
+  overflow: hidden;
+}
+.stat {
+  flex: 1 1 8.5rem;
+  min-width: 8.5rem;
+  padding: 0.85rem 1rem;
+  border-right: 1px solid var(--rule);
+}
+.stat:last-child { border-right: 0; }
+.stat .k {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.3rem;
+}
+.stat .v {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.stat .v .from { color: var(--ink-faint); font-weight: 400; }
+.stat .v .arrow { color: var(--ink-faint); font-weight: 400; padding: 0 0.15em; }
+.stat.lead .v { color: var(--accent); }
+.caption { font-size: 0.9rem; color: var(--ink-faint); margin: 0; }
+
+/* link rows */
+.links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; font-size: 0.95rem; margin-top: 0.15rem; }
+
+footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 420px) {
+  .wrap { padding-top: 3rem; gap: 2.75rem; }
+  .stat { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .stat:last-child { border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Frank Berthold</h1>
+    <p class="role">Senior Software Engineer in Test<span class="sep">/</span>Woburn, Massachusetts</p>
   </header>
 
-  
-  <a id="show-sidebar-text" href="#show-sidebar">Show Sidebar</a>
-  <div class="sidebar toggle-sidebar">
-     <div class="search">
-       <iframe id="search-big" src="//duckduckgo.com/search.html?width=140&site=fkberthold.github.io&prefill=Search%20blog"></iframe>
-       <iframe id="search-narrow" src="//duckduckgo.com/search.html?width=70&k1=-1&k2=s&site=fkberthold.github.io&prefill=Search"></iframe>
-       <br/>
-     </div>
-     <ul>
-     <li><a href="//fkberthold.github.io">Recent articles</a></li>
-     <li><a href="about">About this blog</a></li>
-     <li><a href="tarot">Tarot</a></li>
-     <li><img src="//fkberthold.github.io/images/feed-icon-14x14.png" alt="RSS icon" />&nbsp;Subscribe to one of my feeds:</li>
-         <ul>
-         <li><span style="font-size:small"><a href="//fkberthold.github.io/feeds/lazyblorg-all.atom_1.0.links-only.xml">links only feed</a> (most reliable)</span></li>
-         <li><span style="font-size:small"><a href="//fkberthold.github.io/feeds/lazyblorg-all.atom_1.0.links-and-teaser.xml">article teaser feed</a></span></li>
-         <li><span style="font-size:small"><a href="//fkberthold.github.io/feeds/lazyblorg-all.atom_1.0.links-and-content.xml">full content feed</a></span></li>
-         </ul>
-     <li><span style="font-size:small"><a href="https://en.wiktionary.org/wiki/TBD">TBD</a>: Per Tag Feeds</span></li>
-     <li><span style="font-size:small"><a href="https://en.wiktionary.org/wiki/TBD">TBD</a>: Archive</span></li>
-     <li>Top <a href="//fkberthold.github.io/tags/">tags</a>:</li>
-         <ul class="top-tags-list">
-              
-              <li><a class="usertag" href="//fkberthold.github.io/tags/tarot">tarot</a> (2)</li>
-              <li><a class="usertag" href="//fkberthold.github.io/tags/games">games</a> (1)</li>
-              <li><a class="usertag" href="//fkberthold.github.io/tags/lazyblorg">lazyblorg</a> (1)</li>
-         </ul>
-     </ul>
+  <div class="intro">
+    <p class="lede">I've been building test systems other engineers depend on for twenty years. In that time I've built automated tests for clinical trials, computer vision, marketing software, physician search and industrial control.</p>
+    <p>At every stage, I've worked to make my colleagues' lives better through understanding the abstraction behind systems, and verifying that they consistently do what the people behind them intended.</p>
+    <p class="quiet">Most recently I spent five years at CrossnoKaye, verifying control software for industrial refrigeration, where a bug could mean a fault that could cost a company millions, or worse, lives. I helped them grow from a 35 person org to 110. I'm currently looking for my next senior test role.</p>
   </div>
 
-
-  <div class="entry-page-greetings">
-  <p>
-
-    This is Frank Berthold's home-page.
-
-  </p>
-
-  <p>
-
-    <!-- On this page you can see the latest blog updates. For further articles, please use the <b>search bar</b> or <b>navigate through <a href="tags/">the blue tags</a></b>.
-    My recommendations are <a href="tags/pim/">pim</a>, <a href="tags/privacy/">privacy</a>, or <a href="tags/security/">security</a>. -->
-
-  </p>
-
-  <p>
-
-    <a href="how-to-use-public-voit/">I recommend</a> any decent <a href="https://en.wikipedia.org/wiki/RSS">RSS</a>/<a href="https://en.wikipedia.org/wiki/Atom_(standard)">Atom aggregator</a> to get notified on blog updates.
-
-  </p>
-
-  <p>
-	  <aside class="tag-cloud">
-	    <ul>
-
-<li><a href="//fkberthold.github.io/tags/games/" class="tagcloud-usertag tagcloud-size-1 tagcloud-age-0">games</a></li>
-<li><a href="//fkberthold.github.io/tags/lazyblorg/" class="tagcloud-usertag tagcloud-size-1 tagcloud-age-0">lazyblorg</a></li>
-<li><a href="//fkberthold.github.io/tags/tarot/" class="tagcloud-usertag tagcloud-size-2 tagcloud-age-0">tarot</a></li>
-
-
-            </ul>
-          </aside>
-  </p>
-
-  <p>
-
-    Most recent articles or updates:
-
-  </p>
-  </div>
-
-
-<article class="entry-page-article">
-	  <aside>
-	    <ul class="entry-page-article-tags">                <li><a class="usertag" href="//fkberthold.github.io/tags/tarot/">tarot</a></li>
-                <li><a class="usertag" href="//fkberthold.github.io/tags/games/">games</a></li>
-
-	    </ul>
-	  </aside>
-<h1><a href="sanctum">2018-11-07: Sanctum Game</a></h1>
-
-
-<p>
-<a href="sanctum" class="article-preview-more">Read the whole article&nbsp;...</a>
-</p>
-
-</article>
-
-
-
-<article class="entry-page-article">
-	  <aside>
-	    <ul class="entry-page-article-tags">                <li><a class="usertag" href="//fkberthold.github.io/tags/tarot/">tarot</a></li>
-
-	    </ul>
-	  </aside>
-<h1><a href="tarot">2018-05-25: Tarot</a></h1>
-
-
-<p>
-
-I collect Tarot decks because the art on them is interesting and I enjoy researching where it came from.
-
-</p>
-
-<p>
-<a href="tarot" class="article-preview-more">Read the whole article&nbsp;...</a>
-</p>
-
-</article>
-
-
-
-<article class="entry-page-article">
-	  <aside>
-	    <ul class="entry-page-article-tags">                <li><a class="usertag" href="//fkberthold.github.io/tags/lazyblorg/">lazyblorg</a></li>
-
-	    </ul>
-	  </aside>
-<h1><a href="about">2018-04-03: About</a></h1>
-
-
-<p>
-
-I'm a Test Automation Engineer and general creative person. I have an interest in:
-
-</p>
-
-<ul>
-<li>Drawing</li>
-<li>Telling stories</li>
-<li>Tarot</li>
-<li>Model Based Testing</li>
-<li>Logic Programming</li>
-</ul>
-
-
-<p>
-
-Some of which I'll talk about, if only so I can remember what I was thinking.
-
-</p>
-
-
-
-</article>
-
-
-
-<article class="entry-page-article">
-	  <aside>
-	    <ul class="entry-page-article-tags">
-	    </ul>
-	  </aside>
-<h1><a href="2018/04/03/20180403-first-post">2018-04-03: First Post</a></h1>
-
-
-<p>
-
-This is a first post in this blog using lazyblorg.
-
-</p>
-
-
-
-</article>
-
-
-
-    <footer>
-      <p><i><a href="about">Rational Nonsense</a></i> is authored in <a href="//orgmode.org">Org-mode</a> and generated by <a href="https://github.com/novoid/lazyblorg">lazyblorg</a>
-
-	 	&nbsp;&bull;&nbsp; <a href="//validator.w3.org/check/referer">HTML5</a>
-
-	 	&nbsp;&bull;&nbsp; <a href="//jigsaw.w3.org/css-validator/">CSS3</a>
-
-	 	&nbsp;&bull;&nbsp; <a href="https://web.archive.org/web/*/fkberthold.github.io/">Archive</a>
-      </p>
-    </footer>
-
-  </body>
+  <section>
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <article class="project">
+        <h3>testFramer<span class="tag">open source</span></h3>
+        <p>A system's authors write down what they meant in docs, commit messages, bug reports, pull requests and code comments. The code has its own hard facts, where it branches and which values change the result. I built testFramer to test where those two meet. When they disagree, it stops and asks a person which one is right.</p>
+        <div class="stats">
+          <div class="stat">
+            <span class="k">Line coverage</span>
+            <span class="v"><span class="from">76%</span><span class="arrow">&rarr;</span>93%</span>
+          </div>
+          <div class="stat">
+            <span class="k">Branch coverage</span>
+            <span class="v"><span class="from">42%</span><span class="arrow">&rarr;</span>93%</span>
+          </div>
+          <div class="stat lead">
+            <span class="k">Real bugs found</span>
+            <span class="v">8</span>
+          </div>
+        </div>
+        <p class="caption">Measured on a bond pricing library it had never seen before.</p>
+        <div class="links">
+          <a href="https://fkberthold.github.io/testFramer/?tour=1">Guided tour</a>
+          <a href="https://fkberthold.github.io/testFramer/">Full report</a>
+          <a href="https://github.com/fkberthold/testFramer">Source</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>Loom<span class="tag">open source</span></h3>
+        <p>Only a human can decide what the software needs to do, and you need systems to support that. I built Loom to be one of them. It makes sure the agents understand what I meant and still have it next session. It holds them to writing the test first, and gives them guardrails to keep them on task.</p>
+        <div class="links">
+          <a href="https://github.com/fkberthold/loom">Source</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h3>TLA+ puzzles<span class="tag">open source</span></h3>
+        <p>I wrote 105 puzzles for learning TLA+ and PlusCal, each a little harder than the last. Formal specification has a reputation for being hard to get into, and I think most of that is not knowing where to start. So I made a place to start.</p>
+        <div class="links">
+          <a href="https://fkberthold.github.io/tla-puzzles/">Puzzles</a>
+          <a href="https://github.com/fkberthold/tla-puzzles">Source</a>
+        </div>
+      </article>
+
+
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://github.com/fkberthold">GitHub</a>
+    <a href="https://www.linkedin.com/in/fkberthold/">LinkedIn</a>
+  </footer>
+
+</div>
+</body>
 </html>
